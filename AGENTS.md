@@ -28,3 +28,12 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- All data access goes through `createServerFn` in `src/lib/medbridge.functions.ts` using the publishable-key client from `src/lib/supabase-public.server.ts`; routes never query the database directly. Why: loaders run during SSR, where the browser client is unsafe.
+- Smart Match runs in the `smartMatch` server function (this stack has no Supabase Edge Functions) and calls Gemini directly with `GEMINI_API_KEY` in `src/lib/gemini.server.ts`, not the Lovable AI Gateway. Why: the user asked for their own Gemini key.
+- Crisis detection and fallback matching are pure functions in `src/lib/match-logic.ts`, run before/without the AI and covered by `src/test/medbridge-rules.test.ts`. Why: safety must not depend on the AI being reachable.
+- Slot booking is enforced in the database (unique `bookings.slot_id` plus the `claim_slot_for_booking` trigger); default slots for a new doctor come from the `create_default_slots` trigger. Why: the app has no write access to `time_slots`.
+- Fees are stored in USD only; convert for display with `src/lib/currency.ts`. Why: one source of truth for the exchange rate.
+- Shared form/state/loading pieces live in `src/components/ui-bits.tsx`; currency and the latest match live in `src/components/app-state.tsx`.

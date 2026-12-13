@@ -10,33 +10,128 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as JoinRouteImport } from './routes/join'
+import { Route as BookDoctorIdRouteImport } from './routes/book.$doctorId'
+import { Route as DoctorsIndexRouteImport } from './routes/doctors.index'
+import { Route as DoctorsDoctorIdRouteImport } from './routes/doctors.$doctorId'
+import { Route as MatchIndexRouteImport } from './routes/match.index'
+import { Route as MatchResultsRouteImport } from './routes/match.results'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JoinRoute = JoinRouteImport.update({
+  id: '/join',
+  path: '/join',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BookDoctorIdRoute = BookDoctorIdRouteImport.update({
+  id: '/book/$doctorId',
+  path: '/book/$doctorId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DoctorsIndexRoute = DoctorsIndexRouteImport.update({
+  id: '/doctors/',
+  path: '/doctors/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DoctorsDoctorIdRoute = DoctorsDoctorIdRouteImport.update({
+  id: '/doctors/$doctorId',
+  path: '/doctors/$doctorId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MatchIndexRoute = MatchIndexRouteImport.update({
+  id: '/match/',
+  path: '/match/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MatchResultsRoute = MatchResultsRouteImport.update({
+  id: '/match/results',
+  path: '/match/results',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/dashboard': typeof DashboardRoute
+  '/join': typeof JoinRoute
+  '/book/$doctorId': typeof BookDoctorIdRoute
+  '/doctors/$doctorId': typeof DoctorsDoctorIdRoute
+  '/match/results': typeof MatchResultsRoute
+  '/doctors/': typeof DoctorsIndexRoute
+  '/match/': typeof MatchIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/dashboard': typeof DashboardRoute
+  '/join': typeof JoinRoute
+  '/book/$doctorId': typeof BookDoctorIdRoute
+  '/doctors/$doctorId': typeof DoctorsDoctorIdRoute
+  '/match/results': typeof MatchResultsRoute
+  '/doctors': typeof DoctorsIndexRoute
+  '/match': typeof MatchIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/dashboard': typeof DashboardRoute
+  '/join': typeof JoinRoute
+  '/book/$doctorId': typeof BookDoctorIdRoute
+  '/doctors/$doctorId': typeof DoctorsDoctorIdRoute
+  '/match/results': typeof MatchResultsRoute
+  '/doctors/': typeof DoctorsIndexRoute
+  '/match/': typeof MatchIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/dashboard'
+    | '/join'
+    | '/book/$doctorId'
+    | '/doctors/$doctorId'
+    | '/match/results'
+    | '/doctors/'
+    | '/match/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/dashboard'
+    | '/join'
+    | '/book/$doctorId'
+    | '/doctors/$doctorId'
+    | '/match/results'
+    | '/doctors'
+    | '/match'
+  id:
+    | '__root__'
+    | '/'
+    | '/dashboard'
+    | '/join'
+    | '/book/$doctorId'
+    | '/doctors/$doctorId'
+    | '/match/results'
+    | '/doctors/'
+    | '/match/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DashboardRoute: typeof DashboardRoute
+  JoinRoute: typeof JoinRoute
+  BookDoctorIdRoute: typeof BookDoctorIdRoute
+  DoctorsDoctorIdRoute: typeof DoctorsDoctorIdRoute
+  MatchResultsRoute: typeof MatchResultsRoute
+  DoctorsIndexRoute: typeof DoctorsIndexRoute
+  MatchIndexRoute: typeof MatchIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +143,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/join': {
+      id: '/join'
+      path: '/join'
+      fullPath: '/join'
+      preLoaderRoute: typeof JoinRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/book/$doctorId': {
+      id: '/book/$doctorId'
+      path: '/book/$doctorId'
+      fullPath: '/book/$doctorId'
+      preLoaderRoute: typeof BookDoctorIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/doctors/': {
+      id: '/doctors/'
+      path: '/doctors'
+      fullPath: '/doctors/'
+      preLoaderRoute: typeof DoctorsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/doctors/$doctorId': {
+      id: '/doctors/$doctorId'
+      path: '/doctors/$doctorId'
+      fullPath: '/doctors/$doctorId'
+      preLoaderRoute: typeof DoctorsDoctorIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/match/': {
+      id: '/match/'
+      path: '/match'
+      fullPath: '/match/'
+      preLoaderRoute: typeof MatchIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/match/results': {
+      id: '/match/results'
+      path: '/match/results'
+      fullPath: '/match/results'
+      preLoaderRoute: typeof MatchResultsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DashboardRoute: DashboardRoute,
+  JoinRoute: JoinRoute,
+  BookDoctorIdRoute: BookDoctorIdRoute,
+  DoctorsDoctorIdRoute: DoctorsDoctorIdRoute,
+  MatchResultsRoute: MatchResultsRoute,
+  DoctorsIndexRoute: DoctorsIndexRoute,
+  MatchIndexRoute: MatchIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
