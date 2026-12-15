@@ -1,7 +1,7 @@
 import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { CalendarDays, Mail } from "lucide-react";
-import { EmptyState, ErrorNote, fieldClass, LoadingState, Page, PageTitle, RouteError, RoutePending, SlotTime } from "@/components/ui-bits";
+import { EmptyState, ErrorNote, fieldClass, LoadingState, Page, PageTitle, RouteError, RouteNotFound, RoutePending, SlotTime } from "@/components/ui-bits";
 import { Button } from "@/components/ui/button";
 import { doctorBookingsQuery, doctorsQuery } from "@/lib/queries";
 
@@ -26,7 +26,7 @@ export const Route = createFileRoute("/dashboard")({
   component: Dashboard,
   pendingComponent: RoutePending,
   errorComponent: RouteError,
-  notFoundComponent: RoutePending,
+  notFoundComponent: RouteNotFound,
 });
 
 function Dashboard() {

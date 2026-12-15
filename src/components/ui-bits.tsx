@@ -146,3 +146,19 @@ export function DoctorNotFound() {
     </Page>
   );
 }
+
+export function RouteNotFound() {
+  return (
+    <Page>
+      <EmptyState
+        title="Page not found"
+        text="The page you're looking for doesn't exist."
+        action={
+          <Button asChild>
+            <Link to="/">Go home</Link>
+          </Button>
+        }
+      />
+    </Page>
+  );
+}

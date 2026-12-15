@@ -3,7 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, CalendarCheck, MessageCircleHeart, Search, Sparkles, Stethoscope } from "lucide-react";
 import heroAsset from "@/assets/medbridge-hero.jpg.asset.json";
 import { DoctorCard } from "@/components/doctor-card";
-import { EmptyState, RouteError, RoutePending } from "@/components/ui-bits";
+import { EmptyState, RouteError, RouteNotFound, RoutePending } from "@/components/ui-bits";
 import { SPECIALTIES, SPECIALTY_INFO } from "@/lib/catalog";
 import { doctorsQuery } from "@/lib/queries";
 
@@ -27,7 +27,7 @@ export const Route = createFileRoute("/")({
   component: Index,
   pendingComponent: RoutePending,
   errorComponent: RouteError,
-  notFoundComponent: RoutePending,
+  notFoundComponent: RouteNotFound,
 });
 
 const STEPS = [

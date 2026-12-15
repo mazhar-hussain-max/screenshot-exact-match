@@ -3,7 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Search } from "lucide-react";
 import { DoctorCard } from "@/components/doctor-card";
 import { useAppState } from "@/components/app-state";
-import { EmptyState, fieldClass, Page, PageTitle, RouteError, RoutePending } from "@/components/ui-bits";
+import { EmptyState, fieldClass, Page, PageTitle, RouteError, RouteNotFound, RoutePending } from "@/components/ui-bits";
 import { Button } from "@/components/ui/button";
 import { BUDGETS_USD, NO_BUDGET_LIMIT, SPECIALTIES } from "@/lib/catalog";
 import { formatFee } from "@/lib/currency";
@@ -50,7 +50,7 @@ export const Route = createFileRoute("/doctors/")({
   component: BrowseDoctors,
   pendingComponent: RoutePending,
   errorComponent: RouteError,
-  notFoundComponent: RoutePending,
+  notFoundComponent: RouteNotFound,
 });
 
 function BrowseDoctors() {

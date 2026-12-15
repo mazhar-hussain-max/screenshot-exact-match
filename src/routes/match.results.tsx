@@ -3,7 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { LifeBuoy, PhoneCall, Users } from "lucide-react";
 import { useAppState } from "@/components/app-state";
 import { DoctorCard } from "@/components/doctor-card";
-import { EmptyState, LoadingState, Page, PageTitle, RouteError, RoutePending } from "@/components/ui-bits";
+import { EmptyState, LoadingState, Page, PageTitle, RouteError, RouteNotFound, RoutePending } from "@/components/ui-bits";
 import { Button } from "@/components/ui/button";
 import { doctorsQuery } from "@/lib/queries";
 
@@ -23,7 +23,7 @@ export const Route = createFileRoute("/match/results")({
   component: MatchResults,
   pendingComponent: RoutePending,
   errorComponent: RouteError,
-  notFoundComponent: RoutePending,
+  notFoundComponent: RouteNotFound,
 });
 
 const startAgain = (
