@@ -3,7 +3,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { Loader2, Sparkles } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { useAppState } from "@/components/app-state";
-import { ErrorNote, fieldClass, Page, PageTitle } from "@/components/ui-bits";
+import { fieldClass, Page, PageTitle } from "@/components/ui-bits";
 import { Button } from "@/components/ui/button";
 import { BUDGETS_USD, LANGUAGES, NO_BUDGET_LIMIT, SPECIALTIES, type Specialty } from "@/lib/catalog";
 import { formatFee } from "@/lib/currency";
@@ -95,7 +95,7 @@ function SmartMatch() {
 
       setLoading(false);
       void navigate({ to: "/match/results" });
-    }, 600);
+    }, 500);
   };
 
   return (
@@ -161,8 +161,6 @@ function SmartMatch() {
             I agree that a short summary of my concern can be shared with the doctor I book.
           </label>
         </fieldset>
-
-        {doctors.length === 0 && <ErrorNote>Loading specialists...</ErrorNote>}
 
         <Button type="submit" size="lg" disabled={loading} className="h-12 rounded-full text-base">
           {loading ? <Loader2 className="animate-spin" aria-hidden="true" /> : <Sparkles aria-hidden="true" />}
