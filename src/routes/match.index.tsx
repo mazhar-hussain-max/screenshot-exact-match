@@ -3,6 +3,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { Loader2, Sparkles } from "lucide-react";
 import { useState, type FormEvent } from "react";
+import { useAppState } from "@/components/app-state";
 import { ErrorNote, fieldClass, Page, PageTitle } from "@/components/ui-bits";
 import { Button } from "@/components/ui/button";
 import { BUDGETS_USD, LANGUAGES, NO_BUDGET_LIMIT, SPECIALTIES, type Specialty } from "@/lib/catalog";
@@ -28,6 +29,7 @@ export const Route = createFileRoute("/match/")({
 
 function SmartMatch() {
   const navigate = useNavigate();
+  const { setMatch } = useAppState();
   const match = useServerFn(smartMatch);
   const [concern, setConcern] = useState("");
   const [specialty, setSpecialty] = useState<Specialty | "">("");
@@ -76,7 +78,6 @@ function SmartMatch() {
             rows={5}
             value={concern}
             onChange={(event) => setConcern(event.target.value)}
-            aria-describedby="concern-hint"
             placeholder="e.g. I've been feeling overwhelmed with work stress and having trouble sleeping lately."
             className={`${fieldClass} h-auto py-3`}
           />
