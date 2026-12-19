@@ -2,8 +2,6 @@ import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
-import type { Currency } from "@/lib/currency";
-import { useAppState } from "./app-state";
 
 export function Logo() {
   return (
@@ -25,36 +23,8 @@ const NAV = [
   { to: "/doctors", label: "Browse doctors" },
   { to: "/match", label: "Smart Match" },
   { to: "/join", label: "Join as doctor" },
-  { to: "/dashboard", label: "Doctor dashboard" },
+  { to: "/dashboard", label: "Doctor Portal" },
 ] as const;
-
-function CurrencyToggle() {
-  const { currency, setCurrency } = useAppState();
-  const options: { value: Currency; label: string }[] = [
-    { value: "USD", label: "$ USD" },
-    { value: "PKR", label: "Rs PKR" },
-  ];
-  return (
-    <div role="group" aria-label="Currency" className="flex shrink-0 rounded-full border border-border bg-secondary p-1">
-      {options.map((option) => (
-        <button
-          key={option.value}
-          type="button"
-          aria-pressed={currency === option.value}
-          onClick={() => setCurrency(option.value)}
-          className={cn(
-            "cursor-pointer rounded-full px-3 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
-            currency === option.value
-              ? "bg-primary text-primary-foreground shadow-sm"
-              : "text-muted-foreground hover:text-foreground",
-          )}
-        >
-          {option.label}
-        </button>
-      ))}
-    </div>
-  );
-}
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
@@ -74,7 +44,6 @@ export function SiteHeader() {
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <CurrencyToggle />
           <button
             type="button"
             className="inline-flex size-10 cursor-pointer items-center justify-center rounded-full border border-border text-foreground lg:hidden"
@@ -115,9 +84,9 @@ export function SiteFooter() {
       <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-8 sm:px-6">
         <Logo />
         <p role="note" className="max-w-3xl text-sm font-medium text-foreground">
-          Demo only. Fictional doctors. Not for emergencies. Please do not enter real medical information.
+          MedBridge Global — Online talk-based consultations and medical second opinions for adults 18+. Not for medical
+          emergencies; in a crisis, please contact your local emergency services.
         </p>
-        <p className="text-xs text-muted-foreground">No real payments, video calls or prescriptions happen on this site.</p>
       </div>
     </footer>
   );

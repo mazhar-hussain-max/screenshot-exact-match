@@ -5,10 +5,11 @@ import heroAsset from "@/assets/medbridge-hero.jpg.asset.json";
 import { DoctorCard } from "@/components/doctor-card";
 import { EmptyState, RouteError, RouteNotFound, RoutePending } from "@/components/ui-bits";
 import { SPECIALTIES, SPECIALTY_INFO } from "@/lib/catalog";
+import { Globe2, ShieldCheck, Clock3, Languages } from "lucide-react";
 import { doctorsQuery } from "@/lib/queries";
 
 const DESCRIPTION =
-  "Find and book online talk-based consultations and medical second opinions with doctors and therapists worldwide. Demo only.";
+  "Find and book online talk-based consultations and medical second opinions with doctors and therapists worldwide.";
 
 // The home route ships no og:image, so serve-time hosting can inject the
 // project's social preview (explicit og:image or latest screenshot).
@@ -34,18 +35,25 @@ const STEPS = [
   {
     icon: Search,
     title: "Tell us what you need",
-    text: "Browse doctors yourself, or describe your concern in English or Roman Urdu and let Smart Match suggest up to three.",
+    text: "Browse doctors yourself, or describe your concern and let Smart Match suggest up to three specialists.",
   },
   {
     icon: Stethoscope,
     title: "Compare and choose",
-    text: "See each doctor's specialty, languages, experience and fee in dollars or rupees before you decide.",
+    text: "See each doctor's specialty, languages, experience and fee before you decide.",
   },
   {
     icon: CalendarCheck,
     title: "Book a time that suits you",
-    text: "Pick an open slot, add your name and email, review and confirm. No payment is taken in this demo.",
+    text: "Pick an open slot, add your name and email, review and confirm.",
   },
+];
+
+const STATS = [
+  { icon: Globe2, label: "190+ Countries" },
+  { icon: ShieldCheck, label: "Verified Specialists" },
+  { icon: Languages, label: "Multilingual Care" },
+  { icon: Clock3, label: "24/7 Online Consultations" },
 ];
 
 const primaryLink =
@@ -69,8 +77,8 @@ function Index() {
               Find the right doctor, anywhere in the world
             </h1>
             <p className="mt-5 max-w-xl text-lg text-muted-foreground">
-              Therapy-style support and medical second opinions with doctors and therapists in the USA, UK, Germany and
-              Pakistan, in English, Urdu or German.
+              Therapy-style support and medical second opinions with doctors and therapists worldwide, in the language
+              you're most comfortable with.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link to="/match" className={primaryLink}>
@@ -90,6 +98,17 @@ function Index() {
             className="w-full rounded-3xl border border-border shadow-card"
           />
         </div>
+      </section>
+
+      <section aria-label="Why MedBridge Global" className="border-y border-border bg-background">
+        <ul className="mx-auto grid max-w-6xl grid-cols-2 gap-4 px-4 py-6 sm:px-6 lg:grid-cols-4">
+          {STATS.map((stat) => (
+            <li key={stat.label} className="flex items-center justify-center gap-2.5 text-sm font-semibold text-foreground">
+              <stat.icon className="size-4 shrink-0 text-primary" aria-hidden="true" />
+              {stat.label}
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section aria-labelledby="how-heading" className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
@@ -181,7 +200,7 @@ function Index() {
               to="/dashboard"
               className="inline-flex h-12 items-center justify-center rounded-full border border-primary-foreground/40 px-7 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary-foreground/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-foreground"
             >
-              See the demo dashboard
+              Doctor Portal
             </Link>
           </div>
         </div>

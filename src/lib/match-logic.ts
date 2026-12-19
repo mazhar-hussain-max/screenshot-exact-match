@@ -60,7 +60,7 @@ export function fallbackMatches(
   return withinBudget(doctors, input.budgetUsd)
     .map((doctor) => {
       const specialtyMatch = input.specialty !== undefined && doctor.specialty === input.specialty;
-      const languageMatch = speaks(doctor, input.language);
+      const languageMatch = input.language === undefined || speaks(doctor, input.language);
       return { doctor, specialtyMatch, languageMatch };
     })
     .filter((entry) => entry.specialtyMatch || entry.languageMatch)
@@ -75,7 +75,7 @@ export function fallbackMatches(
     .map(({ doctor, specialtyMatch, languageMatch }) => {
       const parts: string[] = [];
       if (specialtyMatch) parts.push(`is a ${doctor.specialty.toLowerCase()}, as you asked`);
-      if (languageMatch) parts.push(`speaks ${input.language}`);
+      if (input.language !== undefined && languageMatch) parts.push(`speaks ${input.language}`);
       parts.push(
         input.budgetUsd >= NO_BUDGET_LIMIT
           ? `charges $${doctor.fee_usd} per session`
@@ -99,5 +99,6 @@ export function fallbackSummary(input: Pick<MatchInput, "concern" | "specialty" 
     : "a talk-based consultation";
   const budget =
     input.budgetUsd >= NO_BUDGET_LIMIT ? "" : ` Their budget is up to $${input.budgetUsd} per session.`;
-  return `The patient is looking for ${seeking} and prefers to speak ${input.language}. In their own words: "${excerpt}"${budget}`;
+  const language = input.language ? `prefers to speak ${input.language}` : "has no language preference";
+  return `The patient is looking for ${seeking} and ${language}. In their own words: "${excerpt}"${budget}`;
 }

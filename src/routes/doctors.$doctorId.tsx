@@ -9,7 +9,7 @@ export const Route = createFileRoute("/doctors/$doctorId")({
   head: ({ loaderData }) => {
     const title = loaderData ? `${loaderData.doctor.name}, ${loaderData.doctor.specialty} — MedBridge Global` : "Doctor profile — MedBridge Global";
     const description = loaderData
-      ? `${loaderData.doctor.name} is a fictional demo ${loaderData.doctor.specialty.toLowerCase()} in ${loaderData.doctor.country}. See languages, fee and open time slots.`
+      ? `${loaderData.doctor.name} is a ${loaderData.doctor.specialty.toLowerCase()} in ${loaderData.doctor.country}. See languages, fee and open time slots.`
       : "Doctor profile on MedBridge Global.";
     return {
       meta: [

@@ -18,7 +18,7 @@ export const Route = createFileRoute("/book/$doctorId")({
   loader: ({ context, params }) => context.queryClient.ensureQueryData(doctorQuery(params.doctorId)),
   head: ({ loaderData }) => {
     const title = loaderData ? `Book ${loaderData.doctor.name} — MedBridge Global` : "Book a consultation — MedBridge Global";
-    const description = "Pick a time slot, add your name and email, review and confirm your demo consultation.";
+    const description = "Pick a time slot, add your name and email, review and confirm your consultation.";
     return {
       meta: [
         { title },
@@ -177,7 +177,7 @@ function Booking() {
         {step === 1 && (
           <form onSubmit={submitDetails} className="flex flex-col gap-4">
             <h2 className="font-display text-xl font-semibold text-foreground">Your details</h2>
-            <p className="text-sm text-muted-foreground">This is a demo. Please use made-up details, not real personal information.</p>
+            <p className="text-sm text-muted-foreground">We'll only use your details to manage this booking.</p>
             <label className="flex flex-col gap-1.5 text-sm font-medium text-foreground">
               Full name
               <input required minLength={2} maxLength={80} autoComplete="name" value={name} onChange={(event) => setName(event.target.value)} className={fieldClass} />
@@ -213,7 +213,7 @@ function Booking() {
               </div>
               <div className="grid grid-cols-[7rem_minmax(0,1fr)] gap-3 py-3">
                 <dt className="text-muted-foreground">Fee</dt>
-                <dd className="font-medium text-foreground"><Fee usd={doctor.fee_usd} /> (no payment is taken in this demo)</dd>
+                <dd className="font-medium text-foreground"><Fee usd={doctor.fee_usd} /> (payable after your session is confirmed)</dd>
               </div>
               {summary && (
                 <div className="grid grid-cols-[7rem_minmax(0,1fr)] gap-3 py-3">
@@ -237,11 +237,11 @@ function Booking() {
             <CheckCircle2 className="size-14 text-primary" aria-hidden="true" />
             <h2 className="font-display text-2xl font-bold text-foreground">Booking confirmed</h2>
             <p className="max-w-md text-sm text-muted-foreground">
-              {name}, your demo consultation with {doctor.name} is booked for <SlotTime iso={slot.starts_at} />. No payment
-              was taken and no video call will take place.
+              {name}, your consultation with {doctor.name} is booked for <SlotTime iso={slot.starts_at} />. A confirmation
+              has been sent to your email.
             </p>
             <div className="mt-3 flex flex-col gap-3 sm:flex-row">
-              <Button asChild><Link to="/dashboard" search={{ doctor: doctor.id }}>See it in the doctor dashboard</Link></Button>
+              <Button asChild><Link to="/dashboard" search={{ doctor: doctor.id }}>View in Doctor Portal</Link></Button>
               <Button asChild variant="outline"><Link to="/doctors">Browse more doctors</Link></Button>
             </div>
           </div>

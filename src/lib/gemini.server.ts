@@ -4,7 +4,7 @@ import type { MatchDoctor } from "./match-logic";
 
 const GEMINI_MODEL = "gemini-flash-latest";
 
-const SYSTEM_PROMPT = `You are the matching assistant for MedBridge Global, a demo marketplace for online talk-based consultations (therapy-style support and medical second opinions) for adults.
+const SYSTEM_PROMPT = `You are the matching assistant for MedBridge Global, a marketplace for online talk-based consultations (therapy-style support and medical second opinions) for adults.
 
 Rules you must always follow:
 - You never diagnose, never name a likely condition, and never suggest medicines, doses, tests or treatment.

@@ -1,10 +1,9 @@
 import { Link, useRouter, type ErrorComponentProps } from "@tanstack/react-router";
 import { AlertCircle, BadgeCheck, Clock3, Loader2 } from "lucide-react";
+import { formatFee } from "@/lib/currency";
 import { useEffect, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { formatFee } from "@/lib/currency";
-import { useAppState } from "./app-state";
 
 export const fieldClass =
   "h-11 w-full rounded-xl border border-input bg-background px-3 text-sm text-foreground shadow-xs transition-colors placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring disabled:opacity-50";
@@ -23,14 +22,13 @@ export function PageTitle({ title, intro }: { title: string; intro?: string }) {
 }
 
 export function Fee({ usd, className }: { usd: number; className?: string }) {
-  const { currency } = useAppState();
-  return <span className={className}>{formatFee(usd, currency)}</span>;
+  return <span className={className}>{formatFee(usd)}</span>;
 }
 
 export function VerifiedBadge({ verified }: { verified: boolean }) {
   return verified ? (
     <span className="inline-flex items-center gap-1 rounded-full bg-verified px-2.5 py-1 text-xs font-semibold text-verified-foreground">
-      <BadgeCheck className="size-3.5" aria-hidden="true" /> Verified (demo)
+      <BadgeCheck className="size-3.5" aria-hidden="true" /> Verified Specialist
     </span>
   ) : (
     <span className="inline-flex items-center gap-1 rounded-full bg-pending px-2.5 py-1 text-xs font-semibold text-pending-foreground">

@@ -3,7 +3,6 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { Loader2, Sparkles } from "lucide-react";
 import { useState, type FormEvent } from "react";
-import { useAppState } from "@/components/app-state";
 import { ErrorNote, fieldClass, Page, PageTitle } from "@/components/ui-bits";
 import { Button } from "@/components/ui/button";
 import { BUDGETS_USD, LANGUAGES, NO_BUDGET_LIMIT, SPECIALTIES, type Specialty } from "@/lib/catalog";
@@ -11,7 +10,7 @@ import { formatFee } from "@/lib/currency";
 import { smartMatch } from "@/lib/medbridge.functions";
 
 const DESCRIPTION =
-  "Describe your concern in English or Roman Urdu and get up to three suggested doctors that fit your language and budget.";
+  "Describe your concern and get up to three suggested doctors that fit your language and budget.";
 
 export const Route = createFileRoute("/match/")({
   head: () => ({
@@ -29,11 +28,10 @@ export const Route = createFileRoute("/match/")({
 
 function SmartMatch() {
   const navigate = useNavigate();
-  const { currency, setMatch } = useAppState();
   const match = useServerFn(smartMatch);
   const [concern, setConcern] = useState("");
   const [specialty, setSpecialty] = useState<Specialty | "">("");
-  const [language, setLanguage] = useState<string>(LANGUAGES[0]);
+  const [language, setLanguage] = useState<string>("");
   const [budgetUsd, setBudgetUsd] = useState<number>(NO_BUDGET_LIMIT);
   const [adult, setAdult] = useState(false);
   const [consent, setConsent] = useState(false);
@@ -43,11 +41,11 @@ function SmartMatch() {
       match({
         data: {
           concern: concern.trim(),
-          language,
           budgetUsd,
           adult: true,
           consent: true,
           ...(specialty ? { specialty } : {}),
+          ...(language ? { language } : {}),
         },
       }),
     onSuccess: (result) => {
@@ -79,12 +77,9 @@ function SmartMatch() {
             value={concern}
             onChange={(event) => setConcern(event.target.value)}
             aria-describedby="concern-hint"
-            placeholder="e.g. Mujhe kaam ka bohat stress hai aur neend theek nahi aati"
+            placeholder="e.g. I've been feeling overwhelmed with work stress and having trouble sleeping lately."
             className={`${fieldClass} h-auto py-3`}
           />
-          <span id="concern-hint" className="text-xs font-normal text-muted-foreground">
-            English or Roman Urdu. Demo only: please don't enter real medical information.
-          </span>
         </label>
 
         <div className="grid gap-5 sm:grid-cols-3">
@@ -100,6 +95,7 @@ function SmartMatch() {
           <label className="flex flex-col gap-1.5 text-sm font-medium text-foreground">
             Preferred language
             <select value={language} onChange={(event) => setLanguage(event.target.value)} className={fieldClass}>
+              <option value="">Any language</option>
               {LANGUAGES.map((item) => (
                 <option key={item} value={item}>{item}</option>
               ))}
@@ -110,7 +106,7 @@ function SmartMatch() {
             <select value={budgetUsd} onChange={(event) => setBudgetUsd(Number(event.target.value))} className={fieldClass}>
               {BUDGETS_USD.map((budget) => (
                 <option key={budget} value={budget}>
-                  {budget >= NO_BUDGET_LIMIT ? "No limit" : `Up to ${formatFee(budget, currency)}`}
+                  {budget >= NO_BUDGET_LIMIT ? "No limit" : `Up to ${formatFee(budget)}`}
                 </option>
               ))}
             </select>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatFee, PKR_PER_USD } from "@/lib/currency";
+import { formatFee } from "@/lib/currency";
 import { detectCrisis, fallbackMatches, fallbackSummary, type MatchDoctor } from "@/lib/match-logic";
 
 const doctor = (id: string, specialty: string, languages: string[], fee_usd: number): MatchDoctor => ({
@@ -21,10 +21,9 @@ const DOCTORS = [
 ];
 
 describe("currency", () => {
-  it("converts fees at 1 USD = 280 PKR", () => {
-    expect(PKR_PER_USD).toBe(280);
-    expect(formatFee(120, "USD")).toBe("$120");
-    expect(formatFee(120, "PKR")).toBe("Rs 33,600");
+  it("formats fees in USD", () => {
+    expect(formatFee(120)).toBe("$120");
+    expect(formatFee(1200)).toBe("$1,200");
   });
 });
 

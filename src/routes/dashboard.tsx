@@ -5,7 +5,7 @@ import { EmptyState, ErrorNote, fieldClass, LoadingState, Page, PageTitle, Route
 import { Button } from "@/components/ui/button";
 import { doctorBookingsQuery, doctorsQuery } from "@/lib/queries";
 
-const DESCRIPTION = "Demo doctor dashboard: choose a doctor to see upcoming bookings and the patient summary for each.";
+const DESCRIPTION = "Doctor portal: choose a doctor to see upcoming bookings and the patient summary for each.";
 
 export const Route = createFileRoute("/dashboard")({
   validateSearch: (search: Record<string, unknown>): { doctor?: string } => {
@@ -14,9 +14,9 @@ export const Route = createFileRoute("/dashboard")({
   },
   head: () => ({
     meta: [
-      { title: "Doctor dashboard (demo) — MedBridge Global" },
+      { title: "Doctor Portal — MedBridge Global" },
       { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: "Doctor dashboard (demo) — MedBridge Global" },
+      { property: "og:title", content: "Doctor Portal — MedBridge Global" },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -39,11 +39,11 @@ function Dashboard() {
   return (
     <Page className="max-w-4xl">
       <PageTitle
-        title="Doctor dashboard (demo)"
-        intro="Choose a demo doctor to see their upcoming bookings. There is no login in this demo."
+        title="Doctor Portal"
+        intro="Choose a doctor to see their upcoming bookings."
       />
       <label className="flex max-w-md flex-col gap-1.5 text-sm font-medium text-foreground">
-        Demo doctor
+        Doctor
         <select
           value={doctor?.id ?? ""}
           onChange={(event) =>

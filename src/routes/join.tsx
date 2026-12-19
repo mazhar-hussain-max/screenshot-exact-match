@@ -1,15 +1,15 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { Loader2 } from "lucide-react";
-import { useState, type FormEvent } from "react";
+import { Loader2, Search, X } from "lucide-react";
+import { useMemo, useState, type FormEvent } from "react";
 import { ErrorNote, fieldClass, Page, PageTitle } from "@/components/ui-bits";
 import { Button } from "@/components/ui/button";
 import { COUNTRIES, LANGUAGES, SPECIALTIES, type Specialty } from "@/lib/catalog";
-import { PKR_PER_USD } from "@/lib/currency";
 import { createDoctor } from "@/lib/medbridge.functions";
 
-const DESCRIPTION = "Create a demo doctor profile on MedBridge Global. It appears in Browse Doctors straight away as Pending Verification.";
+const DESCRIPTION =
+  "Create a doctor profile on MedBridge Global. It appears in Browse Doctors straight away as Pending Verification.";
 
 export const Route = createFileRoute("/join")({
   head: () => ({
@@ -37,7 +37,13 @@ function JoinAsDoctor() {
   const [fee, setFee] = useState("50");
   const [years, setYears] = useState("5");
   const [bio, setBio] = useState("");
+  const [languageQuery, setLanguageQuery] = useState("");
   const [error, setError] = useState<string | null>(null);
+
+  const filteredLanguages = useMemo(() => {
+    const query = languageQuery.trim().toLowerCase();
+    return LANGUAGES.filter((language) => language.toLowerCase().includes(query));
+  }, [languageQuery]);
 
   const mutation = useMutation({
     mutationFn: () =>
@@ -75,7 +81,10 @@ function JoinAsDoctor() {
   };
 
   const toggleLanguage = (language: string, checked: boolean) =>
-    setLanguages((current) => (checked ? [...current, language] : current.filter((item) => item !== language)));
+    setLanguages((current) => {
+      if (checked && current.length >= 12) return current;
+      return checked ? [...current, language] : current.filter((item) => item !== language);
+    });
 
   const label = "flex flex-col gap-1.5 text-sm font-medium text-foreground";
 
@@ -83,7 +92,7 @@ function JoinAsDoctor() {
     <Page className="max-w-3xl">
       <PageTitle
         title="Join as a doctor"
-        intro="Create a demo profile. It appears in Browse Doctors straight away with a Pending Verification badge and a week of bookable time slots."
+        intro="Create your profile. It appears in Browse Doctors straight away with a Pending Verification badge and a week of bookable time slots."
       />
       <form onSubmit={submit} className="flex flex-col gap-5 rounded-3xl border border-border bg-card p-6 shadow-card sm:p-8">
         <div className="grid gap-5 sm:grid-cols-2">
@@ -113,10 +122,7 @@ function JoinAsDoctor() {
           </label>
           <label className={label}>
             Fee per session (USD)
-            <input required type="number" min={1} max={1000} step={1} value={fee} onChange={(event) => setFee(event.target.value)} aria-describedby="fee-hint" className={fieldClass} />
-            <span id="fee-hint" className="text-xs font-normal text-muted-foreground">
-              About Rs {(Math.max(0, Math.round(Number(fee) || 0)) * PKR_PER_USD).toLocaleString("en-US")} at 1 USD = {PKR_PER_USD} PKR.
-            </span>
+            <input required type="number" min={1} max={1000} step={1} value={fee} onChange={(event) => setFee(event.target.value)} className={fieldClass} />
           </label>
           <label className={label}>
             Focus areas
@@ -125,15 +131,56 @@ function JoinAsDoctor() {
         </div>
 
         <fieldset>
-          <legend className="text-sm font-medium text-foreground">Languages</legend>
-          <div className="mt-2 flex flex-wrap gap-3">
-            {LANGUAGES.map((language) => (
-              <label key={language} className="flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm text-foreground">
-                <input type="checkbox" checked={languages.includes(language)} onChange={(event) => toggleLanguage(language, event.target.checked)} className="size-4 accent-primary" />
-                {language}
-              </label>
-            ))}
+          <legend className="text-sm font-medium text-foreground">Languages you speak</legend>
+          {languages.length > 0 && (
+            <ul className="mt-2 flex flex-wrap gap-2">
+              {languages.map((language) => (
+                <li key={language}>
+                  <button
+                    type="button"
+                    onClick={() => toggleLanguage(language, false)}
+                    aria-label={`Remove ${language}`}
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-accent px-3 py-1.5 text-sm font-medium text-foreground transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                  >
+                    {language}
+                    <X className="size-3.5 text-muted-foreground" aria-hidden="true" />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+          <div className="relative mt-2">
+            <Search className="pointer-events-none absolute left-3 top-3.5 size-4 text-muted-foreground" aria-hidden="true" />
+            <input
+              type="search"
+              value={languageQuery}
+              onChange={(event) => setLanguageQuery(event.target.value)}
+              placeholder="Search languages..."
+              aria-label="Search languages"
+              className={`${fieldClass} pl-9`}
+            />
           </div>
+          <div className="mt-2 max-h-48 overflow-y-auto rounded-xl border border-border bg-background p-2">
+            <ul className="flex flex-wrap gap-2">
+              {filteredLanguages.map((language) => {
+                const selected = languages.includes(language);
+                return (
+                  <li key={language}>
+                    <label className="flex cursor-pointer items-center gap-2 rounded-full border border-border px-3 py-1.5 text-sm transition-colors has-[:checked]:border-primary has-[:checked]:bg-accent">
+                      <input
+                        type="checkbox"
+                        checked={selected}
+                        onChange={(event) => toggleLanguage(language, event.target.checked)}
+                        className="size-4 accent-primary"
+                      />
+                      {language}
+                    </label>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+          <p className="mt-1.5 text-xs text-muted-foreground">Choose up to 12 languages.</p>
         </fieldset>
 
         <label className={label}>

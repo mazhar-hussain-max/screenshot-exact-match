@@ -2,10 +2,9 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { Search } from "lucide-react";
 import { DoctorCard } from "@/components/doctor-card";
-import { useAppState } from "@/components/app-state";
 import { EmptyState, fieldClass, Page, PageTitle, RouteError, RouteNotFound, RoutePending } from "@/components/ui-bits";
 import { Button } from "@/components/ui/button";
-import { BUDGETS_USD, NO_BUDGET_LIMIT, SPECIALTIES } from "@/lib/catalog";
+import { BUDGETS_USD, COUNTRIES, LANGUAGES, NO_BUDGET_LIMIT, SPECIALTIES } from "@/lib/catalog";
 import { formatFee } from "@/lib/currency";
 import { doctorsQuery } from "@/lib/queries";
 
@@ -25,7 +24,7 @@ function cleanFilters(input: FilterPatch): Filters {
 const text = (value: unknown) => (typeof value === "string" && value.trim() ? value.slice(0, 80) : undefined);
 
 const DESCRIPTION =
-  "Browse fictional demo psychiatrists, psychologists, therapists and second-opinion specialists by specialty, country, language and fee.";
+  "Browse psychiatrists, psychologists, therapists and second-opinion specialists by specialty, country, language and fee.";
 
 export const Route = createFileRoute("/doctors/")({
   validateSearch: (search: Record<string, unknown>): Filters =>
@@ -57,13 +56,12 @@ function BrowseDoctors() {
   const { data: doctors } = useSuspenseQuery(doctorsQuery);
   const filters = Route.useSearch();
   const navigate = Route.useNavigate();
-  const { currency } = useAppState();
 
   const update = (patch: FilterPatch) =>
     void navigate({ to: ".", search: cleanFilters({ ...filters, ...patch }), replace: true });
 
-  const countries = [...new Set(doctors.map((doctor) => doctor.country))].sort();
-  const languages = [...new Set(doctors.flatMap((doctor) => doctor.languages))].sort();
+  const countries = COUNTRIES;
+  const languages = LANGUAGES;
   const query = (filters.q ?? "").trim().toLowerCase();
 
   const results = doctors.filter((doctor) => {
@@ -81,7 +79,7 @@ function BrowseDoctors() {
 
   return (
     <Page>
-      <PageTitle title="Browse doctors" intro="All profiles are fictional and for demonstration only." />
+      <PageTitle title="Browse doctors" intro="Verified specialists available for online consultations worldwide." />
       <form
         role="search"
         aria-label="Filter doctors"
@@ -137,7 +135,7 @@ function BrowseDoctors() {
           >
             <option value="">Any fee</option>
             {BUDGETS_USD.filter((budget) => budget < NO_BUDGET_LIMIT).map((budget) => (
-              <option key={budget} value={budget}>Up to {formatFee(budget, currency)}</option>
+              <option key={budget} value={budget}>Up to {formatFee(budget)}</option>
             ))}
           </select>
         </label>

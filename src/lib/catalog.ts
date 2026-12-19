@@ -27,8 +27,42 @@ export const SPECIALTY_INFO: Record<Specialty, { label: string; blurb: string }>
   },
 };
 
-export const LANGUAGES = ["English", "Urdu", "German"] as const;
-export const COUNTRIES = ["USA", "UK", "Germany", "Pakistan"] as const;
+export const LANGUAGES = [
+  "Arabic",
+  "Bengali",
+  "Chinese (Mandarin)",
+  "Dutch",
+  "English",
+  "French",
+  "German",
+  "Hindi",
+  "Indonesian",
+  "Italian",
+  "Japanese",
+  "Korean",
+  "Malay",
+  "Persian",
+  "Polish",
+  "Portuguese",
+  "Punjabi",
+  "Russian",
+  "Spanish",
+  "Swahili",
+  "Tamil",
+  "Thai",
+  "Turkish",
+  "Urdu",
+  "Vietnamese",
+] as const;
+
+export const COUNTRIES = [
+  "Afghanistan", "Argentina", "Australia", "Austria", "Bangladesh", "Belgium", "Brazil", "Canada", "China",
+  "Denmark", "Egypt", "Finland", "France", "Germany", "Greece", "India", "Indonesia", "Ireland", "Italy",
+  "Japan", "Jordan", "Kenya", "Malaysia", "Mexico", "Netherlands", "New Zealand", "Nigeria", "Norway",
+  "Pakistan", "Philippines", "Poland", "Portugal", "Qatar", "Russia", "Saudi Arabia", "Singapore",
+  "South Africa", "South Korea", "Spain", "Sweden", "Switzerland", "Thailand", "Turkey", "UAE", "UK",
+  "USA", "Vietnam",
+] as const;
 
 /** Budget choices in USD; the last one means "no limit". */
 export const BUDGETS_USD = [30, 60, 100, 150, 1000] as const;
@@ -37,7 +71,7 @@ export const NO_BUDGET_LIMIT = 1000;
 export const matchInputSchema = z.object({
   concern: z.string().trim().min(10).max(1500),
   specialty: z.enum(SPECIALTIES).optional(),
-  language: z.string().trim().min(2).max(40),
+  language: z.string().trim().min(2).max(40).optional(),
   budgetUsd: z.number().int().min(1).max(NO_BUDGET_LIMIT),
   adult: z.literal(true),
   consent: z.literal(true),
@@ -58,7 +92,7 @@ export const doctorInputSchema = z.object({
   specialty: z.enum(SPECIALTIES),
   focus: z.string().trim().max(160),
   country: z.string().trim().min(2).max(60),
-  languages: z.array(z.string().trim().min(2).max(40)).min(1).max(6),
+  languages: z.array(z.string().trim().min(2).max(40)).min(1).max(12),
   feeUsd: z.number().int().min(1).max(1000),
   yearsExperience: z.number().int().min(0).max(70),
   bio: z.string().trim().min(10).max(1200),

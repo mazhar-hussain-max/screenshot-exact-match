@@ -58,8 +58,8 @@ function MatchResults() {
         <section role="alert" className="rounded-3xl border-2 border-destructive/40 bg-destructive/5 p-6 sm:p-8">
           <h1 className="font-display text-2xl font-bold text-foreground sm:text-3xl">Please get help right now</h1>
           <p className="mt-3 text-base text-foreground">
-            What you wrote suggests you may be in danger or need urgent care. MedBridge Global is a demo and cannot help
-            in an emergency, so we are not showing any doctors.
+            What you wrote suggests you may be in danger or need urgent care. MedBridge Global provides scheduled,
+            non-emergency consultations only, so we are not showing any doctors.
           </p>
           <ul className="mt-6 space-y-4 text-base text-foreground">
             <li className="flex gap-3">
