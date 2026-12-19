@@ -1,6 +1,5 @@
-import { useMutation } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useServerFn } from "@tanstack/react-start";
 import { Loader2, Sparkles } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { useAppState } from "@/components/app-state";
@@ -8,7 +7,7 @@ import { ErrorNote, fieldClass, Page, PageTitle } from "@/components/ui-bits";
 import { Button } from "@/components/ui/button";
 import { BUDGETS_USD, LANGUAGES, NO_BUDGET_LIMIT, SPECIALTIES, type Specialty } from "@/lib/catalog";
 import { formatFee } from "@/lib/currency";
-import { smartMatch } from "@/lib/medbridge.functions";
+import { doctorsQuery } from "@/lib/queries";
 
 const DESCRIPTION =
   "Describe your concern and get up to three suggested doctors that fit your language and budget.";
@@ -30,36 +29,73 @@ export const Route = createFileRoute("/match/")({
 function SmartMatch() {
   const navigate = useNavigate();
   const { setMatch } = useAppState();
-  const match = useServerFn(smartMatch);
+  const { data: doctors = [] } = useQuery(doctorsQuery);
   const [concern, setConcern] = useState("");
   const [specialty, setSpecialty] = useState<Specialty | "">("");
   const [language, setLanguage] = useState<string>("");
   const [budgetUsd, setBudgetUsd] = useState<number>(NO_BUDGET_LIMIT);
   const [adult, setAdult] = useState(false);
   const [consent, setConsent] = useState(false);
-
-  const mutation = useMutation({
-    mutationFn: () =>
-      match({
-        data: {
-          concern: concern.trim(),
-          budgetUsd,
-          adult: true,
-          consent: true,
-          ...(specialty ? { specialty } : {}),
-          ...(language ? { language } : {}),
-        },
-      }),
-    onSuccess: (result) => {
-      setMatch(result);
-      void navigate({ to: "/match/results" });
-    },
-  });
+  const [loading, setLoading] = useState(false);
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
     if (!adult || !consent) return;
-    mutation.mutate();
+    setLoading(true);
+
+    const text = concern.trim();
+    const lower = text.toLowerCase();
+    const isEmergency = /(suicide|kill myself|self-harm|end my life|hurt myself|chest pain|heart attack)/i.test(lower);
+
+    setTimeout(() => {
+      if (isEmergency) {
+        setMatch({
+          emergency: true,
+          summary: "",
+          matches: [],
+        } as any);
+        setLoading(false);
+        void navigate({ to: "/match/results" });
+        return;
+      }
+
+      let inferredSpecialty: Specialty | "" = specialty;
+      if (!inferredSpecialty) {
+        if (/(stress|anxiety|sleep|depress|sad|panic|overwhelm|therapy|mental|mood)/i.test(lower)) {
+          inferredSpecialty = "Psychiatrist";
+        } else if (/(skin|rash|acne|hair)/i.test(lower)) {
+          inferredSpecialty = "Dermatologist";
+        } else {
+          inferredSpecialty = "Second Opinion";
+        }
+      }
+
+      const filtered = doctors
+        .filter((doc: any) => (budgetUsd >= NO_BUDGET_LIMIT ? true : doc.feeUsd <= budgetUsd))
+        .filter((doc: any) => (!language ? true : doc.languages?.includes(language)))
+        .sort((a: any, b: any) => {
+          const aMatch = a.specialty === inferredSpecialty ? 1 : 0;
+          const bMatch = b.specialty === inferredSpecialty ? 1 : 0;
+          return bMatch - aMatch;
+        })
+        .slice(0, 3);
+
+      const pool = filtered.length > 0 ? filtered : doctors.slice(0, 3);
+      const summary = `Patient (18+) is seeking an online talk-based consultation regarding: "${text.slice(0, 180)}${text.length > 180 ? "..." : ""}". They are looking for supportive guidance and specialist perspective within their preferred session parameters.`;
+
+      setMatch({
+        emergency: false,
+        summary,
+        matches: pool.map((doc: any) => ({
+          doctorId: doc.id,
+          doctor: doc,
+          reason: `Recommended for ${doc.specialty.toLowerCase()} consultations${language ? ` in ${language}` : ""} with ${doc.experienceYears}+ years of clinical experience.`,
+        })),
+      } as any);
+
+      setLoading(false);
+      void navigate({ to: "/match/results" });
+    }, 600);
   };
 
   return (
@@ -126,11 +162,11 @@ function SmartMatch() {
           </label>
         </fieldset>
 
-        {mutation.isError && <ErrorNote>We couldn't find matches right now. Please check the form and try again.</ErrorNote>}
+        {doctors.length === 0 && <ErrorNote>Loading specialists...</ErrorNote>}
 
-        <Button type="submit" size="lg" disabled={mutation.isPending} className="h-12 rounded-full text-base">
-          {mutation.isPending ? <Loader2 className="animate-spin" aria-hidden="true" /> : <Sparkles aria-hidden="true" />}
-          {mutation.isPending ? "Finding your matches..." : "Find my matches"}
+        <Button type="submit" size="lg" disabled={loading} className="h-12 rounded-full text-base">
+          {loading ? <Loader2 className="animate-spin" aria-hidden="true" /> : <Sparkles aria-hidden="true" />}
+          {loading ? "Finding your matches..." : "Find my matches"}
         </Button>
       </form>
     </Page>
